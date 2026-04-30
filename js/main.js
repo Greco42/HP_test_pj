@@ -1,48 +1,49 @@
-// スムーズスクロール
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
+// ライトボックスの表示・閉じ処理
+
+function showLabel(type) {
+  console.log('選択された施工タイプ:', type);
+  // 後日、型別に情報を表示する処理を追加可能
+}
+
+function openLightbox(imgSrc, caption, description) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxContent = lightbox.querySelector('.lightbox-content');
+  
+  lightboxContent.innerHTML = `
+    <img src="${imgSrc}" alt="${caption}">
+    <h3>${caption}</h3>
+    <p>${description}</p>
+  `;
+  
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden'; // スクロールを防止
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('lightbox');
+  lightbox.classList.remove('active');
+  document.body.style.overflow = ''; // スクロールを有効化
+}
+
+// ポートフォイルアイテムのクリックイベント
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+portfolioItems.forEach(item => {
+  item.addEventListener('click', function() {
+    const img = this.querySelector('img');
+    const caption = this.querySelector('h3').textContent;
+    const description = this.querySelector('p').textContent;
+    
+    openLightbox(img.src, caption, description);
+  });
 });
 
-// ヒーローセクションの淡入アニメーション
-window.addEventListener('DOMContentLoaded', () => {
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        hero.style.opacity = '0';
-        hero.style.transition = 'opacity 0.5s ease';
-        setTimeout(() => {
-            hero.style.opacity = '1';
-        }, 100);
-    }
+// 閉じボタンのクリックイベント
+document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
 
-    // サービスカードの淡入アニメーション
-    const serviceCards = document.querySelectorAll('.service-card');
-    serviceCards.forEach((card, index) => {
-        card.style.opacity = '0';
-        card.style.transition = `opacity 0.5s ease ${index * 0.1}s`;
-        setTimeout(() => {
-            card.style.opacity = '1';
-        }, 200 + index * 100);
-    });
-});
-
-// 画像のlazy loading（プレローダー）
-const images = document.querySelectorAll('img');
-images.forEach(img => {
-    if (img.complete) return;
-
-    img.addEventListener('load', () => {
-        img.style.opacity = '1';
-        img.style.transition = 'opacity 0.5s';
-    });
-
-    img.style.opacity = '0.8';
+// クリックした位置外で閉じる処理
+document.querySelector('.lightbox').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeLightbox();
+  }
 });

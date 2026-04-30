@@ -63,21 +63,45 @@
         <div class="container">
             <h2>施工例</h2>
             <div class="portfolio-grid">
-                <div class="portfolio-item" style="background:#656d60;color:#fff;padding:20px;text-align:center;">
-                    <p>店舗看板</p>
+                <div class="portfolio-item" onclick="showLabel('店舗看板')">
+                    <img src="img/IMG_0274.JPG" alt="店舗看板施工例" data-type="店舗看板">
+                    <h3>店舗看板</h3>
+                    <p>店舗入口の看板設計・製作・設置</p>
                 </div>
-                <div class="portfolio-item" style="background:#4a6467;color:#fff;padding:20px;text-align:center;">
-                    <p>屋外広告</p>
+                <div class="portfolio-item" onclick="showLabel('屋外広告')">
+                    <img src="img/IMG_0347.JPG" alt="屋外広告施工例" data-type="屋外広告">
+                    <h3>屋外広告</h3>
+                    <p>駅前広場の大型看板設置</p>
                 </div>
-                <div class="portfolio-item" style="background:#656d60;color:#fff;padding:20px;text-align:center;">
-                    <p>サインボード</p>
+                <div class="portfolio-item" onclick="showLabel('サインボード')">
+                    <img src="img/IMG_0361.JPG" alt="サインボード施工例" data-type="サインボード">
+                    <h3>サインボード</h3>
+                    <p>オフィスビルの方向指示サイン</p>
                 </div>
-                <div class="portfolio-item" style="background:#4a6467;color:#fff;padding:20px;text-align:center;">
-                    <p>ネオン看板</p>
+                <div class="portfolio-item" onclick="showLabel('ネオン看板')">
+                    <img src="img/IMG_0366.JPG" alt="ネオン看板施工例" data-type="ネオン看板">
+                    <h3>ネオン看板</h3>
+                    <p>カフェのためのレトロネオンサイン</p>
+                </div>
+                <div class="portfolio-item" onclick="showLabel('コーポレート看板')">
+                    <img src="img/IMG_0445.JPG" alt="コーポレート看板施工例" data-type="コーポレート看板">
+                    <h3>コーポレート看板</h3>
+                    <p>企業ビルへの自社ロゴ看板設置</p>
+                </div>
+                <div class="portfolio-item" onclick="showLabel('イルミネーション')">
+                    <img src="img/IMG_3015.jpg" alt="イルミネーション施工例" data-type="イルミネーション">
+                    <h3>イルミネーション</h3>
+                    <p>季節限定のライトアップ看板</p>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- ライトボックス -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content"></div>
+    </div>
 
     <!-- お問い合わせセクション -->
     <section id="contact" class="contact">
@@ -98,7 +122,7 @@
     <!-- フッター -->
     <footer>
         <div class="container">
-            <p>&copy; 2024 看板屋. All rights reserved.</p>
+            <p>&copy; 2024 看板屋。All rights reserved.</p>
             <p>お問い合わせ：info@signshop.com | 電話：03-1234-5678</p>
         </div>
     </footer>
